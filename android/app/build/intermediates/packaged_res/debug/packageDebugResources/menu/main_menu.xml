@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/aksi_muat_ulang"
+        android:title="@string/menu_muat_ulang"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/aksi_pengaturan"
+        android:title="@string/menu_pengaturan"
+        app:showAsAction="never" />
+
+</menu>

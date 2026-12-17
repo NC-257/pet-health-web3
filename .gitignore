@@ -12,3 +12,8 @@ node_modules
 # solidity-coverage files
 /coverage
 /coverage.json
+
+# Berkas hasil deploy frontend
+frontend/contract-address.json
+frontend/contract-abi.json
+ganache-db/ 

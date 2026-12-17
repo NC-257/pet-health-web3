@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="biru">#FF1F4E79</color>
+    <color name="biru_gelap">#FF163A5A</color>
+    <color name="biru_muda">#FF2F6FA8</color>
+    <color name="putih">#FFFFFFFF</color>
+    <color name="latar">#FFF4F6F8</color>
+    <color name="abu">#FF5F6B76</color>
+</resources>

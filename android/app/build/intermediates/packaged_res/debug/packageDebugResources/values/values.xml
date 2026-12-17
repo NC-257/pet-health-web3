@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="abu">#FF5F6B76</color>
+    <color name="biru">#FF1F4E79</color>
+    <color name="biru_gelap">#FF163A5A</color>
+    <color name="biru_muda">#FF2F6FA8</color>
+    <color name="ic_launcher_background">#1F4E79</color>
+    <color name="latar">#FFF4F6F8</color>
+    <color name="putih">#FFFFFFFF</color>
+    <string name="app_name">Rekam Medis Hewan</string>
+    <string name="bantuan_private_key">Private key disimpan terenkripsi melalui Android Keystore dan tidak pernah dikirim ke mana pun. Gunakan akun dokter hewan atau pemilik sesuai docs/akun-ganache.md. Jangan memakai private key dompet sungguhan.</string>
+    <string name="bantuan_rpc">Gunakan 10.0.2.2 bila memakai emulator. Bila memakai perangkat fisik, isi dengan alamat IP LAN laptop, misalnya http://192.168.1.10:7545</string>
+    <string name="bantuan_web">Halaman antarmuka dimuat dari Web Server di laptop, bukan dari dalam aplikasi. Gunakan 10.0.2.2 bila memakai emulator. Bila memakai perangkat fisik, isi dengan alamat IP LAN laptop, misalnya http://192.168.1.10:8080</string>
+    <string name="galat_private_key">Private key tidak valid. Harus 64 karakter heksadesimal.</string>
+    <string name="galat_rpc">Alamat RPC tidak valid.</string>
+    <string name="galat_web">Alamat Web Server tidak valid.</string>
+    <string name="hint_private_key">0x…</string>
+    <string name="hint_rpc">http://10.0.2.2:7545</string>
+    <string name="hint_web">http://10.0.2.2:8080</string>
+    <string name="judul_pengaturan">Pengaturan Koneksi</string>
+    <string name="label_private_key">Private Key Akun Ganache</string>
+    <string name="label_rpc">Alamat RPC Ganache</string>
+    <string name="label_web">Alamat Web Server</string>
+    <string name="menu_muat_ulang">Muat Ulang</string>
+    <string name="menu_pengaturan">Pengaturan</string>
+    <string name="pesan_pemilih_berkas_gagal">Tidak ada aplikasi pengelola berkas pada perangkat ini.</string>
+    <string name="pesan_perlu_pengaturan">Lengkapi pengaturan koneksi terlebih dahulu.</string>
+    <string name="pesan_tersimpan">Pengaturan tersimpan.</string>
+    <string name="pesan_wallet_dihapus">Wallet telah dihapus dari perangkat.</string>
+    <string name="status_belum_diatur">Belum diatur</string>
+    <string name="tombol_hapus_wallet">Hapus Wallet dari Perangkat</string>
+    <string name="tombol_simpan">Simpan dan Hubungkan</string>
+    <style name="Theme.PetHealth" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/biru</item>
+        <item name="colorPrimaryDark">@color/biru_gelap</item>
+        <item name="colorOnPrimary">@color/putih</item>
+        <item name="colorSecondary">@color/biru_muda</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/biru_gelap</item>
+        <item name="android:windowBackground">@color/latar</item>
+    </style>
+</resources>

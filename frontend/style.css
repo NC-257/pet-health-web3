@@ -1,0 +1,538 @@
+/* =========================================================
+   Aplikasi Web3 Pencatatan Riwayat Kesehatan Binatang Peliharaan
+   Tugas Akhir - Nicholas Chandra (C11220003)
+   ========================================================= */
+
+:root {
+  --biru: #1f4e79;
+  --biru-muda: #2f6fa8;
+  --hijau: #1e7d52;
+  --merah: #b3261e;
+  --kuning: #8a6100;
+  --abu: #5f6b76;
+  --garis: #d9dee3;
+  --latar: #f4f6f8;
+  --kartu: #ffffff;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--latar);
+  color: #1b222a;
+  line-height: 1.55;
+}
+
+/* ---------------- Header ---------------- */
+.topbar {
+  background: var(--biru);
+  color: #fff;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.logo {
+  width: 42px; height: 42px;
+  border-radius: 9px;
+  background: #ffffff22;
+  border: 1px solid #ffffff44;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; letter-spacing: .5px;
+}
+
+.topbar h1 { font-size: 1.12rem; margin: 0; font-weight: 600; }
+.sub { margin: 2px 0 0; font-size: .8rem; opacity: .85; }
+
+.wallet { display: flex; align-items: center; gap: 12px; }
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.badge-none  { background: #ffffff22; border-color: #ffffff44; }
+.badge-vet   { background: #d6f0e2; color: var(--hijau); }
+.badge-owner { background: #dce9f7; color: var(--biru); }
+.badge-admin { background: #fdeccd; color: var(--kuning); }
+
+/* ---------------- Tombol ---------------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter .15s, background .15s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.btn-primary { background: var(--biru-muda); color: #fff; }
+.btn-ghost {
+  background: transparent;
+  color: var(--biru);
+  border: 1px solid var(--garis);
+}
+
+/* ---------------- Tata letak ---------------- */
+main { max-width: 1040px; margin: 24px auto 60px; padding: 0 20px; }
+
+.card {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  color: var(--biru);
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 20px 0 8px;
+  font-size: .9rem;
+  color: var(--abu);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.hint { margin: 0 0 14px; font-size: .84rem; color: var(--abu); }
+
+/* ---------------- Formulir ---------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #38424d;
+  gap: 5px;
+}
+
+label.full { grid-column: 1 / -1; }
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 400;
+  padding: 9px 11px;
+  border: 1px solid var(--garis);
+  border-radius: 7px;
+  background: #fff;
+  color: #1b222a;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #2f6fa855;
+  border-color: var(--biru-muda);
+}
+
+input[readonly] { background: #f0f2f4; color: var(--abu); }
+
+textarea { resize: vertical; }
+
+.req {
+  font-weight: 500;
+  color: var(--merah);
+  font-size: .74rem;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.row-inline {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.row-inline input { min-width: 220px; }
+
+/* ---------------- Info koneksi ---------------- */
+.grid-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.grid-info > div {
+  background: #f7f9fb;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.label {
+  display: block;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--abu);
+  font-weight: 700;
+}
+
+.value {
+  display: block;
+  font-size: .84rem;
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+  margin-top: 3px;
+}
+
+/* ---------------- Chip daftar hewan ---------------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.chip {
+  background: #eaf1f8;
+  border: 1px solid #c6d8e8;
+  color: var(--biru);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip:hover { background: #dbe8f4; }
+
+/* ---------------- Identitas hewan ---------------- */
+.pet-info {
+  background: #f7f9fb;
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--biru);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.pet-info h3 {
+  margin: 0 0 8px;
+  color: var(--biru);
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pet-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 16px;
+  font-size: .84rem;
+}
+.pet-meta span strong { color: var(--abu); font-weight: 600; }
+
+/* ---------------- Linimasa rekam medis ---------------- */
+.timeline { display: flex; flex-direction: column; gap: 14px; }
+
+.record {
+  border: 1px solid var(--garis);
+  border-left: 4px solid var(--hijau);
+  border-radius: 8px;
+  padding: 16px 18px;
+  background: #fff;
+}
+
+.record-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--garis);
+}
+
+.record-no {
+  font-weight: 700;
+  color: var(--hijau);
+  font-size: .9rem;
+}
+
+.record-time { font-size: .8rem; color: var(--abu); }
+
+.record dl {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 5px 14px;
+  margin: 0;
+  font-size: .85rem;
+}
+.record dt { font-weight: 600; color: var(--abu); }
+.record dd { margin: 0; }
+
+.seksi-anamnesis {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--garis);
+}
+
+.seksi-judul {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--abu);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cid-box {
+  margin-top: 12px;
+  background: #f7f9fb;
+  border: 1px solid var(--garis);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: .82rem;
+}
+.cid-box code {
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+  display: block;
+  margin: 4px 0 8px;
+  color: var(--biru);
+}
+
+.verif { font-size: .78rem; font-weight: 600; margin-top: 6px; }
+.verif-ok { color: var(--hijau); }
+.verif-gagal { color: var(--merah); }
+
+/* ---------------- Peringatan ---------------- */
+.alert {
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 500;
+  border: 1px solid;
+}
+.alert-ok    { background: #e6f5ee; border-color: #b6ddc9; color: var(--hijau); }
+.alert-galat { background: #fbeae9; border-color: #f0c4c1; color: var(--merah); }
+.alert-info  { background: #eaf1f8; border-color: #c6d8e8; color: var(--biru); }
+.alert-proses{ background: #fdf5e3; border-color: #ead9ae; color: var(--kuning); }
+
+.alert code {
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+}
+
+.kosong {
+  text-align: center;
+  color: var(--abu);
+  padding: 26px;
+  font-size: .88rem;
+}
+
+.hidden { display: none !important; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: .78rem;
+  color: var(--abu);
+  border-top: 1px solid var(--garis);
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .record dl { grid-template-columns: 1fr; }
+  .record dt { margin-top: 6px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Daftar akun terdaftar pada panel admin ---------- */
+.daftar-akun {
+  overflow-x: auto;
+}
+
+.tabel-akun {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabel-akun th,
+.tabel-akun td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #e3e8ee;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabel-akun th {
+  background: #f4f6f9;
+  font-weight: 600;
+  color: #44515f;
+  white-space: nowrap;
+}
+
+.tabel-akun tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabel-akun code {
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+/* =========================================================
+   Penyesuaian tampilan untuk layar ponsel
+
+   Tanpa aturan di bawah ini, tiga hal meluber keluar batas layar:
+   alamat wallet dan Content Identifier yang panjang tanpa spasi,
+   kotak isian berkas yang punya lebar bawaan cukup besar, serta
+   tabel daftar akun yang punya tiga kolom. Yang dilakukan adalah
+   mematahkan teks panjang ke baris berikutnya, mengizinkan kotak
+   isian menyusut, dan menyusun tabel menjadi tumpukan ke bawah.
+   ========================================================= */
+
+/* Teks panjang tanpa spasi dipatahkan, bukan melebar keluar layar */
+.record dd,
+.record dt,
+.record code,
+.value,
+.chip,
+.alert,
+.hint,
+.cid-box,
+.cid-box code,
+.tabel-akun td,
+.tabel-akun th {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Elemen grid dan flex secara bawaan tidak boleh menyusut di bawah
+   lebar isinya. Nilai 0 di bawah mencabut pembatasan tersebut. */
+.form-grid > *,
+.record dl > *,
+.row-inline > *,
+.form-actions > * {
+  min-width: 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .form-actions { flex-wrap: wrap; }
+  .form-actions .btn { flex: 1 1 auto; }
+  .row-inline { flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  main { padding: 0 12px; }
+  .alert { margin-left: 12px; margin-right: 12px; }
+  .card { padding: 16px 14px; }
+  .topbar { padding: 14px 14px; }
+
+  /* Tabel daftar akun disusun menjadi tumpukan kartu. Setiap sel
+     diberi label dari atribut data-label, sehingga judul kolom
+     tidak perlu ditampilkan lagi. */
+  .daftar-akun { overflow-x: visible; }
+
+  .tabel-akun,
+  .tabel-akun tbody,
+  .tabel-akun tr,
+  .tabel-akun td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabel-akun thead { display: none; }
+
+  .tabel-akun tr {
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .tabel-akun td {
+    border-bottom: none;
+    padding: 4px 0;
+  }
+
+  .tabel-akun td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--abu);
+    font-weight: 700;
+  }
+
+  .tabel-akun code { font-size: .8rem; }
+}
+
+
+/* ====================================================================
+   DAFTAR SARAN UNTUK ISIAN TERBUKA
+
+   WebView pada Android tidak menampilkan daftar turun bawaan milik
+   elemen <datalist>, sehingga daftar sarannya dibangun sendiri oleh
+   saran.js menggunakan elemen biasa. Aturan di bawah mengatur tampilan
+   daftar tersebut agar sama pada aplikasi versi web dan aplikasi
+   Android.
+   ==================================================================== */
+.saran-box {
+  position: fixed;
+  z-index: 9999;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid #c7d2e0;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(16, 36, 62, 0.16);
+}
+.saran-box[hidden] { display: none; }
+
+.saran-item {
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: #1f2d3d;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.saran-item:hover,
+.saran-item.aktif {
+  background: #e8f0fb;
+}

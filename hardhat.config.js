@@ -3,9 +3,13 @@ require("dotenv").config();
 
 module.exports = {
   solidity: {
-    version: "0.8.24",
+    version: "0.8.26",
     settings: {
       optimizer: { enabled: true, runs: 200 },
+      // viaIR WAJIB diaktifkan. Tanpa ini compile gagal dengan galat
+      // "Stack too deep" pada fungsi registerPet, karena fungsi tersebut
+      // memiliki banyak parameter bertipe string.
+      viaIR: true,
     },
   },
   networks: {

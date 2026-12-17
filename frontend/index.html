@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekam Medis Binatang Peliharaan</title>
+<link rel="stylesheet" href="style.css">
+<!--
+  Berkas antarmuka ini dipakai bersama oleh dua aplikasi. Peramban desktop
+  membukanya langsung dari Web Server, sedangkan aplikasi Android membukanya
+  dari Web Server yang sama melalui komponen WebView. Tidak ada salinan kedua.
+
+  web3.js diambil lebih dahulu dari berkas lokal web3.min.js, dan dari CDN
+  sebagai cadangan, agar demonstrasi tidak bergantung pada koneksi internet.
+-->
+<script src="web3.min.js"></script>
+<script>
+  if (typeof Web3 === "undefined") {
+    document.write(
+      '<script src="https://cdn.jsdelivr.net/npm/web3@4.11.1/dist/web3.min.js"><\/script>'
+    );
+  }
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">RM</span>
+    <div>
+      <h1>Rekam Medis Binatang Peliharaan</h1>
+      <p class="sub">Aplikasi Web3 berbasis Smart Contract &middot; Blockchain Ganache &amp; IPFS</p>
+    </div>
+  </div>
+  <div class="wallet">
+    <div id="roleBadge" class="badge badge-none">Belum terhubung</div>
+    <button id="btnConnect" class="btn btn-primary">Hubungkan MetaMask</button>
+  </div>
+</header>
+
+<div id="alert" class="alert hidden"></div>
+
+<main>
+
+  <!-- ============ Panel informasi koneksi ============ -->
+  <section class="card" id="panelKoneksi">
+    <h2>Status Koneksi</h2>
+    <div class="grid-info">
+      <div><span class="label">Wallet address</span><span id="infoAccount" class="value">-</span></div>
+      <div><span class="label">Peran</span><span id="infoRole" class="value">-</span></div>
+      <div><span class="label">Jaringan</span><span id="infoNetwork" class="value">-</span></div>
+      <div><span class="label">Alamat contract</span><span id="infoContract" class="value">-</span></div>
+    </div>
+  </section>
+
+
+  <!-- ============ Halaman Admin ============ -->
+  <section id="panelAdmin" class="hidden">
+
+    <div class="card">
+      <h2>Manajemen Peran Pengguna</h2>
+      <p class="hint">
+        Hanya admin yang dapat memberikan peran. Minta calon pengguna menyalin
+        wallet address dari MetaMask mereka, lalu tempelkan di bawah ini.
+      </p>
+      <form id="formPeran" class="form-grid">
+        <label class="full">Wallet address
+          <input type="text" id="peranAlamat" required placeholder="0x..."
+                 spellcheck="false" autocomplete="off">
+        </label>
+        <label>Peran yang diberikan
+          <select id="peranJenis" required>
+            <option value="2">Dokter Hewan</option>
+            <option value="3">Pemilik Binatang Peliharaan</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Daftarkan Peran</button>
+          <button type="button" id="btnMuatAkun" class="btn btn-ghost">Muat Ulang Daftar</button>
+        </div>
+      </form>
+      <p class="hint">
+        Peran bersifat permanen. Satu wallet address hanya dapat memiliki satu
+        peran dan tidak dapat diubah maupun dicabut, sejalan dengan sifat
+        append-only sistem ini.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Daftar Akun Terdaftar</h2>
+      <p class="hint">Disusun dari log event RoleAssigned pada blockchain.</p>
+      <div id="daftarAkun" class="daftar-akun">
+        <p class="kosong">Belum ada data. Tekan Muat Ulang Daftar.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ Halaman Dokter Hewan ============ -->
+  <section id="panelDokter" class="hidden">
+
+    <div class="card">
+      <h2>Registrasi Binatang Peliharaan</h2>
+      <p class="hint">Daftarkan identitas hewan sebelum dapat mencatat rekam medis.</p>
+      <form id="formPet" class="form-grid">
+        <label>Nama hewan
+          <input type="text" id="petNama" required placeholder="Milo">
+        </label>
+        <label>Spesies
+          <input type="text" id="petSpesies" list="dsSpesies" required
+                 placeholder="Kucing" autocomplete="off">
+          <datalist id="dsSpesies"></datalist>
+        </label>
+        <label>Ras
+          <input type="text" id="petRas" list="dsRas" placeholder="Domestik" autocomplete="off">
+          <datalist id="dsRas"></datalist>
+        </label>
+        <label>Tanggal lahir
+          <input type="date" id="petTanggalLahir">
+        </label>
+        <label>Jenis kelamin
+          <select id="petJenisKelamin">
+            <option value="Jantan">Jantan</option>
+            <option value="Betina">Betina</option>
+          </select>
+        </label>
+        <label>Pemilik hewan
+          <select id="petPemilik" required>
+            <option value="">Hubungkan wallet terlebih dahulu</option>
+          </select>
+        </label>
+        <label class="full hidden" id="bungkusPemilikManual">Wallet address pemilik
+          <input type="text" id="petPemilikManual" placeholder="0x..." spellcheck="false">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Daftarkan Hewan</button>
+          <button type="button" id="btnMuatPemilik" class="btn btn-ghost">Muat Ulang Daftar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Pencatatan Rekam Medis</h2>
+      <p class="hint">Setiap kunjungan menghasilkan satu rekam medis baru. Data lama tidak pernah diubah.</p>
+      <form id="formRecord">
+
+        <label class="full">Hewan yang diperiksa
+          <input type="text" id="recPetId" list="daftarHewanRec" required autocomplete="off"
+                 placeholder="Ketik nama atau nomor hewan, lalu pilih dari daftar">
+          <datalist id="daftarHewanRec"></datalist>
+        </label>
+
+        <h3>Data Anamnesis</h3>
+        <div class="form-grid">
+          <label>Riwayat penyakit
+            <input type="text" id="anRiwayatPenyakit" list="dsRiwayatPenyakit"
+                   placeholder="Ketik atau pilih dari daftar" autocomplete="off">
+            <datalist id="dsRiwayatPenyakit"></datalist>
+          </label>
+          <label>Riwayat pengobatan
+            <input type="text" id="anRiwayatPengobatan" list="dsRiwayatPengobatan"
+                   placeholder="Ketik atau pilih dari daftar" autocomplete="off">
+            <datalist id="dsRiwayatPengobatan"></datalist>
+          </label>
+          <label>Kondisi urinasi
+            <select id="anUrinasi"></select>
+          </label>
+          <label>Kondisi defekasi
+            <select id="anDefekasi"></select>
+          </label>
+          <label>Keluhan utama
+            <input type="text" id="anKeluhanUtama" list="dsKeluhanUtama"
+                   placeholder="Ketik atau pilih dari daftar" autocomplete="off">
+            <datalist id="dsKeluhanUtama"></datalist>
+          </label>
+          <label>Lama keluhan
+            <select id="anLamaKeluhan"></select>
+          </label>
+          <label class="full">Lingkungan pemeliharaan
+            <select id="anLingkungan"></select>
+          </label>
+        </div>
+
+        <h3>Hasil Pemeriksaan</h3>
+        <div class="form-grid">
+          <label class="full">Hasil pemeriksaan
+            <textarea id="recHasil" rows="2" placeholder="Suhu tubuh 39,8 C, mukosa pucat"></textarea>
+          </label>
+          <label class="full">Diagnosis <span class="req">wajib</span>
+            <input type="text" id="recDiagnosis" list="dsDiagnosis" required
+                   placeholder="Ketik atau pilih dari daftar" autocomplete="off">
+            <datalist id="dsDiagnosis"></datalist>
+          </label>
+          <label class="full">Tindakan medis
+            <input type="text" id="recTindakan" list="dsTindakanMedis"
+                   placeholder="Ketik atau pilih dari daftar" autocomplete="off">
+            <datalist id="dsTindakanMedis"></datalist>
+          </label>
+        </div>
+
+        <h3>Dokumen Hasil Laboratorium</h3>
+        <p class="hint">
+          File diunggah ke IPFS, lalu CID yang dihasilkan disimpan ke blockchain.
+          File asli tetap berada di IPFS.
+        </p>
+        <div class="form-grid">
+          <label class="full">Pilih file (opsional)
+            <input type="file" id="recFile" accept=".pdf,.jpg,.jpeg,.png">
+          </label>
+          <label class="full">CID hasil unggah
+            <input type="text" id="recCid" readonly placeholder="Akan terisi otomatis setelah unggah" spellcheck="false">
+          </label>
+          <div class="form-actions">
+            <button type="button" id="btnUpload" class="btn btn-ghost">Unggah ke IPFS</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Simpan Rekam Medis ke Blockchain</button>
+        </div>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- ============ Riwayat Kesehatan ============ -->
+  <section class="card" id="panelRiwayat">
+    <h2>Riwayat Kesehatan</h2>
+    <div class="row-inline">
+      <input type="text" id="lihatPetId" list="daftarHewanLihat" autocomplete="off"
+             placeholder="Ketik nama atau nomor hewan">
+      <datalist id="daftarHewanLihat"></datalist>
+      <button id="btnLihat" class="btn btn-primary">Tampilkan Riwayat</button>
+      <button id="btnHewanSaya" class="btn btn-ghost">Hewan Saya</button>
+    </div>
+    <div id="daftarHewan" class="chips"></div>
+    <div id="petInfo" class="pet-info hidden"></div>
+    <div id="riwayat" class="timeline"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Tugas Akhir &middot; Nicholas Chandra (C11220003) &middot;
+    Program Studi Teknik Elektro, Universitas Kristen Petra
+  </p>
+</footer>
+
+<script>
+  // Peringatan dini bila web3.js gagal dimuat dari berkas lokal maupun CDN.
+  if (typeof Web3 === "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var el = document.getElementById("alert");
+      el.className = "alert alert-galat";
+      el.textContent =
+        "Library web3.js gagal dimuat. Pastikan berkas web3.min.js ada di " +
+        "folder frontend pada Web Server, atau perangkat terhubung ke internet.";
+      el.classList.remove("hidden");
+    });
+  }
+</script>
+
+<!--
+  Penyedia Web3 native untuk aplikasi Android. Harus dimuat sebelum app.js.
+  Pada peramban desktop berkas ini tidak melakukan apa pun, karena jembatan
+  native window.AndroidEthereum hanya ada di dalam WebView aplikasi Android.
+-->
+<script src="android-provider.js"></script>
+<script src="dataset-klinis.js"></script>
+<script src="saran.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
